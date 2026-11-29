@@ -226,7 +226,7 @@ Repeat: work out the new gradient at the new point, and take another step.
 ![As h shrinks the steps follow the exact curve more closely](/static/images/week6/euler_animation.gif){style="margin: 0; width: 80%;"}
 
 * This is the **Euler method**. `odeint` uses a cleverer version of the same idea, and chooses its own step sizes.
-* In **Week 9** we will look at how these methods work, and why the step size matters.
+* How these methods work in more detail, and why the step size matters, is in **Handout 9**.
 
 ----
 
