@@ -245,6 +245,8 @@ $$ \frac{dv}{dt} = g - \frac{k}{m} v^2, \qquad v(0) = 0, \qquad g = 9.81, \quad 
 
 ## The skydiver in Python
 
+Open the skydiver Python file on Canvas: `odeint` already solves the ODE. **Your job is the plots.**
+
 ```runnable lang="python"
 import numpy as np
 from scipy.integrate import odeint
@@ -262,10 +264,10 @@ v = odeint(rhs, 0, t)
 print(v[:, 0])
 ```
 
-1. Does `v` level off at your $v_T$?
-2. Roughly how many seconds until the skydiver reaches 95% of $v_T$?
-3. Plot `v` against `t` in Spyder.
-4. **Parachute:** it opens at $v_T$, and $k$ becomes $30$. Solve again from `v(0)` $= v_T$. What is the new terminal velocity? What is $dv/dt$ just after it opens?
+1. Plot `v` against `t`, with axis labels and units.
+2. Add your terminal velocity $v_T$ as a dashed line: `plt.axhline(v_T, linestyle='--')`. Does `v` level off there?
+3. Add a second line at $0.95\,v_T$. Roughly when does the skydiver reach 95% of $v_T$?
+4. **Parachute:** it opens at $v_T$, and $k$ becomes $30$. Solve again from `v(0)` $= v_T$ over 5 seconds, and plot it on a new figure (`plt.figure()`). What is the new terminal velocity?
 
 ----
 
