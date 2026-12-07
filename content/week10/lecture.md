@@ -7,7 +7,7 @@
 ## Exam information
 
 * In-person invigilated exam in a campus computer cluster.
-* Can consult hand-written or printed notes, [the lecture materials via chirun](https://lti.chirun.org.uk/media/chirun-packages/output/daf84705-b35e-4219-95a0-733823b1b1f6/), load and refer to previous code saved in your University OneDrive.
+* Can consult hand-written or printed notes, [the lecture materials via chirun](https://lti.chirun.org.uk/media/chirun-packages/output/44ecbfa3-e791-4611-be6e-e0f05165833c/), load and refer to previous code saved in your University OneDrive.
 * Can access [Python Documentation](https://docs.python.org/3/library/index.html), [NumPy Documentation](https://numpy.org/doc/), [Matplotlib Documentation](https://matplotlib.org/stable/index.html) and [SciPy Documentation](https://docs.scipy.org/doc/scipy/) online.
 
 Full information available on the "Preparing for the PHY2039 exam" page on Canvas.
