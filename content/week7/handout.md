@@ -97,9 +97,9 @@ print(np.roll(data, (-1, 1), axis=(0, 1)))
 
 ## 7.2) Numerical differentiation
 
-We'll consider two different in-built functions to perform numerical differentiation:
+We'll consider two different ways to perform numerical differentiation:
 * using NumPy's `gradient` function, used if we do not have the exact form of a function, but rather some values at specific points. That is, an array containing $f(x_i) = y_i$ at given independent variable values $x_i$.
-* SciPy's `derivative`, used when we have the exact form of a function.
+* writing our own short `derivative` function, used when we have the exact form of a function.
 
 Before using these functions we'll discuss the algorithms that underly them.
 
@@ -415,40 +415,47 @@ This option causes `gradient` to use a higher-order method at the boundary, resu
 For full details on this and other aspects of `np.gradient` [see the NumPy documentation](https://numpy.org/doc/stable/reference/generated/numpy.gradient.html){: target="_blank"}.
 
 
-### Scipy's `derivative` function
+### Writing our own `derivative` function
 
-The `gradient` function is applied to datapoints, so that it can be used even if we don't know the exact form of the function. On the other hand, suppose that we do know the exact form of a function $f$, but that it is very hard (or impossible) to differentiate. In such a setting we may be interested in the value of the derivative at single point (or small collection of points), rather than working hard to compute the entire derivative. The `scipy.misc.derivative` function allows us to do this quicker, and often more accurately, than `gradient`.
+The `gradient` function is applied to datapoints, so that it can be used even if we don't know the exact form of the function. On the other hand, suppose that we do know the exact form of a function $f$, but that it is very hard (or impossible) to differentiate. In such a setting we may be interested in the value of the derivative at single point (or small collection of points), rather than working hard to compute the entire derivative.
 
-The syntax is as follows:
+Because we can evaluate $f$ wherever we like, we can apply the central difference method directly at the point $x_0$ we care about:
+
+$$ f'(x_0) \approx \frac{f(x_0+h)-f(x_0-h)}{2h} $$
+
+This takes only a couple of lines of Python. Each part of the formula appears in the code:
 
 ```python
-import scipy.misc as sm
-sm.derivative(func, x0, dx=1.0, n=1, args=(), order=3)
+def derivative(f, x0, h=1e-6):
+    # f'(x0) ≈ (f(x0 + h) - f(x0 - h)) / (2h)
+    return (f(x0 + h) - f(x0 - h)) / (2 * h)
 ```
 
 The arguments are
 
-* `func`: the function to differentiate
+* `f`: the function to differentiate
 * `x0`: the point to approximate the derivative at
-* `dx`: Equivalent to $h$ in `gradient`, the spacing between points to use when getting the derivative, defaults to $1$
-* `n`: the number of times to differentiate (i.e. the order of differentiation, such that $d^n y/dx^n$ is obtained), defaults to $1$
-* `args`: additional parameters to send to the function
-* `order`: the number of points to use when determining the derivative, this must be odd and defaults to $3$
+* `h`: the step size $h$ in the formula above (equivalent to the spacing in `gradient`), defaults to `1e-6`
 
-It may be tempting to set $dx$ to be very small and $order$ to be very large, in the hope of achieving the best estimate. However, in most cases this will cause the function to take a (very) long time to run. We must find a balance between accuracy and runtime: setting `dx` to be on the order of `1e-6` generally produces a good approximation in a reasonable time.
+It may be tempting to set $h$ to be extremely small in the hope of achieving the best estimate. However, the truncation error, $\mathcal{O}(h^2)$, shrinks as $h$ gets smaller, while the roundoff error grows, because we are subtracting two almost equal numbers $f(x_0+h)$ and $f(x_0-h)$. Setting `h` to be on the order of `1e-6` generally balances the two and produces a good approximation.
 
-Here is an example, with $y = sin(x)$ at $x=0$:
+(Older versions of SciPy provided a ready-made `scipy.misc.derivative` that did this for us. It has been removed from SciPy, which is one reason it is worth knowing how to write it yourself.)
+
+Here is an example, with $y = \sin(x)$ at $x=0$:
 
 ```python
 import numpy as np
-import scipy.misc as sm
+
+def derivative(f, x0, h=1e-6):
+    # f'(x0) ≈ (f(x0 + h) - f(x0 - h)) / (2h)
+    return (f(x0 + h) - f(x0 - h)) / (2 * h)
 
 def f(x):
-	return np.sin(x)
+    return np.sin(x)
 
-print(sm.derivative(f, 0, dx=1e-6))
+print(derivative(f, 0))
 
-# Or sm.derivative(lambda x: np,sin(x), 0, dx=1e-6)
+# Or derivative(lambda x: np.sin(x), 0)
 ```
 ```output
 0.9999999999998334

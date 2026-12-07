@@ -14,7 +14,7 @@
 
 ## Assessment 2
 
-* Due on ***Friday 27th November** at 16:00.
+* Due on ***Wednesday 2nd December*** at 16:00.
 * See Preparing for Assessment 2 page in module Canvas.
 * Email me to ask questions or book office hours.
 
@@ -198,15 +198,21 @@ function showSlides(n) {
 
 ### `derivative`
 
-The Scipy function `derivative` approximates the first derivative of $f$, given a function $f$.
+If we know $f$ itself, we can write our own `derivative` using the central difference method at a single point $x_0$:
+
+$$ f'(x_0) \approx \frac{f(x_0+h)-f(x_0-h)}{2h} $$
 
 ```python
 import numpy as np
-import scipy.misc as sm
+def derivative(f, x0, h=1e-6):
+    # f'(x0) ≈ (f(x0 + h) - f(x0 - h)) / (2h)
+    return (f(x0 + h) - f(x0 - h)) / (2 * h)
 def f(x):
     return np.sin(x)
-print(sm.derivative(f, 0, dx=1e-6))
+print(derivative(f, 0))
 ```
+
+(SciPy used to provide `scipy.misc.derivative` for this; it has been removed.)
 
 ----
 
@@ -214,9 +220,9 @@ print(sm.derivative(f, 0, dx=1e-6))
 
 There is a theme emerging between numpy and scipy:
 
-- Numpy works on arrays where the functions are implicit (e.g. `polyfit, `gradient`).
+- Numpy works on arrays where the functions are implicit (e.g. `polyfit`, `gradient`).
 
-- Scipy works on functions where the functions are explicit (e.g. `curve_fit`, `derivative`).
+- Scipy works on functions where the functions are explicit (e.g. `curve_fit`, and `quad` later today). Our `derivative` also takes a function.
 
 ---
 
