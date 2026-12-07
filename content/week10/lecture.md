@@ -1,6 +1,6 @@
 ![PHY2039](/static/images/phy2039-logo.png){style="width: 600px;"}
 
-<h1 style="text-align: center;">Lecture 10 - Revision </h1>
+<h1 style="text-align: center;">Lecture 9 - Revision </h1>
 
 ---
 
