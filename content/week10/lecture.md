@@ -96,7 +96,7 @@ Each number box has a small range of accepted values around the correct answer.
 
 * Examples include, root finding, curve fitting, numerical integration, solving ODEs.
 
-*Mock Exam 1, Question 3, a on the Trapezium Rule is a good example.
+* Mock Exam 1, Question 3, a on the Trapezium Rule is a good example.
 
 ---
 
